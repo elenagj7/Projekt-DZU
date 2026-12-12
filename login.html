@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Payment - Log in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="login.css">
+</head>
+<body class="login-page">
+
+<header class="topbar">
+  <a class="brand" href="index.html">Nova Payment</a>
+  <nav>
+    <a href="portofoli.html">Account</a>
+    <a href="paguaj.html">Payment</a>
+    <a href="portofoli.html#transaksionet">Transactions</a>
+  </nav>
+  <div class="auth">
+    <a class="btn ghost" href="login.html">Log in</a>
+    <a class="btn primary" href="register.html">Sign up</a>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <div class="auth-card">
+    <h1>Welcome back</h1>
+    <p class="muted small">Log in to see your cards and payments</p>
+    <form id="loginForm" novalidate>
+      <label>Email<input id="email" type="email" autocomplete="email" placeholder="name@email.com"></label>
+      <label>Password
+        <div class="pw"><input id="pass" type="password" autocomplete="current-password"><button type="button" data-toggle="pass">Show</button></div>
+      </label>
+      <label class="check"><input type="checkbox" id="remember"> Remember me</label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn primary wide" type="submit">Log in</button>
+    </form>
+    <p class="alt">Don't have an account? <a href="register.html">Sign up</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Nova Payment. Demo project.</span>
+  <span>Security · Instant transfers · Buying power</span>
+</footer>
+
+<script src="login.js"></script>
+</body>
+</html>
