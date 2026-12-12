@@ -1,0 +1,64 @@
+@import url('https://googleapis.com');
+
+body{
+    background-color: #f5f3ff;
+}
+
+.Navigation{
+    width: 100%;
+    border-bottom: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: #e3defa;
+    font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+.header{
+    padding-left: 25px;
+    display: flex;
+    justify-content: space-between;
+    gap: 36px;
+    align-items: center;
+}
+
+.header h3{
+    color: #17123f;
+    font-weight: bolder;
+}
+
+.navbar{
+    display: flex;
+    gap: 24px;
+    margin-right: auto;
+}
+
+.navbar a{
+    font-size: 105%;
+    text-decoration: none;
+    color: #55516d;
+}
+
+.Buttons{
+    margin-right: 25px;
+}
+
+.Loginbtn{
+    font-size: medium;
+    font-weight: 500px;
+    background-color: #f5f3ff;
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 15px;
+    border-color: #e3defa;
+    color: #17123f;
+    padding: 6px 20px;
+}
+
+.Registerbtn{
+    font-size: medium;
+    font-weight: 500px;
+    border-style: none;
+    background-color: #5b3cf5;
+    color: #f5f3ff;
+    border-radius: 15px;
+    padding: 6px 20px;
+}
