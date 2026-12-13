@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Payment</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+
+    <div class="Navigation">
+        <header class="header">
+            <h3 onclick="showHome()">Nova Payment</h3>
+            <nav class="navbar">
+                <a href="index.html">Account</a>
+                <a href="index.html">Payment</a>
+                <a href="index.html">Transactions</a>
+            </nav>
+            <div class="Buttons">
+                <button class="Loginbtn" onclick="showLogin()">Login</button>
+                <a href="index.html"><button class="Registerbtn">Register</button></a>
+            </div>
+        </header>
+    </div>
+
+    <div class="login-page" id="login">
+        <main class="auth-wrap">
+            <div class="auth-card">
+                <h1>Welcome Back</h1>
+                <p class="muted small">Log in to see your cards and payments</p>
+                <form id="loginForm" novalidate>
+                    <label>Email
+                        <input id="email" type="email" autocomplete="email" placeholder="name@email.com"></label>
+                    <label>Password
+                        <div class="pw">
+                            <input id="pass" type="password" autocomplete="current-password">
+                            <button type="button" data-toggle="pass">Show</button>
+                        </div></label>
+                    <label class="check">
+                        <input type="checkbox" id="remember">Remember me</label>
+                    <p class="err" id="err" role="alert"></p>
+                    <button class="btn primary wide" type="submit">Log in</button>
+                    <button class="btn ghost wide" type="button" id="signupBtn" hidden>Sign up</button>
+                </form>
+            </div>
+        </main>
+
+        <div class="footer">
+            <footer>
+                <p>© 2026 Nova Payment</p>
+            </footer>
+        </div>
+    </div>
+
+</body>
+</html>
