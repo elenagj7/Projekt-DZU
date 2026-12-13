@@ -1,4 +1,4 @@
-@import url('https://googleapis.com');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 
 body{
     background-color: #f5f3ff;
@@ -9,7 +9,6 @@ body{
     border-bottom: 1px;
     border-bottom-style: solid;
     border-bottom-color: #e3defa;
-    font-family: 'Bricolage Grotesque', sans-serif;
 }
 
 .header{
@@ -21,8 +20,9 @@ body{
 }
 
 .header h3{
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 800;
     color: #17123f;
-    font-weight: bolder;
 }
 
 .navbar{
@@ -33,32 +33,108 @@ body{
 
 .navbar a{
     font-size: 105%;
+    font-family: "DM Sans", sans-serif;
     text-decoration: none;
     color: #55516d;
 }
 
 .Buttons{
+    font-weight: 500;
     margin-right: 25px;
 }
 
 .Loginbtn{
-    font-size: medium;
-    font-weight: 500px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 1rem;
     background-color: #f5f3ff;
     border-style: solid;
-    border-width: 1px;
-    border-radius: 15px;
+    border-width: 2px;
+    border-radius: 30px;
     border-color: #e3defa;
     color: #17123f;
-    padding: 6px 20px;
+    padding: 8px 14px;
 }
 
 .Registerbtn{
-    font-size: medium;
-    font-weight: 500px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 1rem;
     border-style: none;
     background-color: #5b3cf5;
     color: #f5f3ff;
-    border-radius: 15px;
-    padding: 6px 20px;
+    border-radius: 30px;
+    padding: 8px 14px;;
+}
+
+.main{
+    margin: auto;
+    padding: 64px 40px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.main-text{
+    max-width: 620px;
+}
+
+.main-text h1{
+    padding-top: 20px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 4.5rem;
+    font-weight: 800;
+    color: #17123f;
+}
+
+.main-text p {
+    max-width: 520px;
+    font-family: "DM Sans", sans-serif;
+    line-height: 30px;
+    font-size: 1.11rem;
+    color: #55516d;
+    margin-bottom: 30px;
+}
+
+.slider-container{
+    position: relative;
+    max-width: 700px;
+    height: 460px;
+    overflow: hidden;
+    border-radius: 25px;
+
+}
+
+.slider{
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.slide{
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.arrow-button{
+    position: absolute;
+    background: none;
+    border: none;
+    color: #f5f3ff;
+    top: 50%;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
+
+.back-arrow{
+    left: 5px;
+}
+
+.forward-arrow{
+    right: 5px;
 }
