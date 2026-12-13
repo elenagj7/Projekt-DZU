@@ -67,7 +67,7 @@ body{
 
 .main{
     margin: auto;
-    padding: 64px 40px;
+    padding: 64px 30px;
     display: flex;
     justify-content: space-between;
 }
@@ -137,4 +137,50 @@ body{
 
 .forward-arrow{
     right: 5px;
+}
+
+.section {
+    padding: 20px 30px 60px;
+}
+
+.section h2{
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: #17123f;
+    padding-bottom: 0px;
+}
+
+.box{
+    background-color: #ffff;
+    border-style: solid;
+    border-width: 2px;
+    border-radius: 30px;
+    border-color: #e3defa;
+    padding: 24px;
+}
+
+.features h3{
+    font-family: 'Bricolage Grotesque', sans-serif;
+    color: #17123f;
+}
+
+.features p{
+    font-family: "DM Sans", sans-serif;
+    color: #55516d;
+}
+
+.features{
+    display: grid;
+    grid-template-columns: repeat(4, 345px);
+    gap: 20px;
+}
+
+.footer{
+    border-top: 1px;
+    border-top-style: solid;
+    border-top-color: #e3defa;
+    font-family: "DM Sans", sans-serif;
+    color: #5e5a85;
+    padding-left: 20px;
 }
