@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Payment</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+
+    <div class="Navigation">
+        <header class="header">
+            <h3 onclick="showHome()">Nova Payment</h3>
+            <nav class="navbar">
+                <a href="">Account</a>
+                <a href="">Payment</a>
+                <a href="">Transactions</a>
+            </nav>
+            <div class="Buttons">
+                <a href="login.html"><button class="Loginbtn">Login</button></a>
+                <a href=""><button class="Registerbtn">Register</button></a>
+            </div>
+        </header>
+    </div>
+    
+    <div class="login-page">
+        <main class="auth-wrap">
+            <div class="auth-card"> 
+                <form>
+                    <h1>Create Account</h1>
+                    <label>Name
+                    <input type="text" placeholder="Your name"></label>
+                    <label>Email
+                    <input type="text" placeholder="example@gmail.com"></label>
+                    <label>Telephone Number
+                    <input type="text" placeholder="Telephone Number"></label>
+                    <label>Date of Birth
+                    <input type="date" name="" id=""></label>
+                    <label>Country
+                    <select name="" id="">
+                        <option value="1">Kosovo</option>
+                        <option value="2">Albania</option>
+                    </select></label>
+                    <label>Account type</label>
+                    <div class="radio-buttons">
+                        <label>
+                            <input type="radio" name="AccountType" id="P">
+                        Personal</label>
+                        <label>
+                            <input type="radio" name="AccountType" id="P">
+                        Buisness</label>
+                    </div>
+                    <label>Create Password
+                        <div class="pw">
+                            <input id="pass" type="password" autocomplete="current-password">
+                            <button type="button" data-toggle="pass">Show</button>
+                        </div></label>
+                    <label>Repeat Password
+                        <div class="pw">
+                            <input id="pass" type="password" autocomplete="current-password">
+                            <button type="button" data-toggle="pass">Show</button>
+                        </div></label><br>
+                    <button class="btn primary wide">Create Account</button>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

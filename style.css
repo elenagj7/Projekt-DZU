@@ -303,7 +303,7 @@ body{
     margin-bottom: 16px;
 }
 
-.login-page input{
+.login-page input, select{
     display: block;
     width: 100%;
     margin-top: 6px;
@@ -318,6 +318,23 @@ body{
 .login-page input:focus{
     border-color: var(--p);
     outline: none;
+}
+
+.radio-buttons{
+    display: flex;
+    gap: 24px;
+}
+
+.radio-buttons label{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.radio-buttons input{
+    width: auto;
+    margin: 0;
 }
 
 .pw{
