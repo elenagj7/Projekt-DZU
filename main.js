@@ -1,3 +1,4 @@
+
 var i = 0;
 var imgArray = [
     "image1.jpg",
@@ -6,8 +7,15 @@ var imgArray = [
 ];
 
 function ndrroImg(){
-    document.getElementById('slideshow').src = imgArray[i];
-    if(i < imgArray.length - 1){
+    var slideshow = document.getElementById("slideshow");
+
+    if (!slideshow) {
+        return;
+    }
+
+    slideshow.src = imgArray[i];
+
+    if (i < imgArray.length - 1) {
         i++;
     } else {
         i = 0;
@@ -18,31 +26,38 @@ if (document.getElementById("slideshow")) {
     ndrroImg();
 }
 
-
 var accountPage = "account.html";
 
 function goToAccount(){
     window.location.href = accountPage;
 }
 
+function showHome() {
+    window.location.href = "index.html";
+}
+
+function showLogin() {
+    window.location.href = "login.html";
+}
+
 var loginForm = document.getElementById("loginForm");
-var passInput = document.getElementById("pass");
-var toggleBtn = document.querySelector("[data-toggle]");
 var signupBtn = document.getElementById("signupBtn");
 
-if (toggleBtn && passInput) {
-    toggleBtn.addEventListener("click", function (e) {
+document.querySelectorAll("[data-toggle]").forEach(function(button){
+    button.addEventListener("click", function(e){
         e.preventDefault();
 
-        if (passInput.type === "password") {
-            passInput.type = "text";
-            toggleBtn.textContent = "Hide";
+        var input = button.closest(".pw").querySelector("input");
+
+        if (input.type === "password") {
+            input.type = "text";
+            button.textContent = "Hide";
         } else {
-            passInput.type = "password";
-            toggleBtn.textContent = "Show";
+            input.type = "password";
+            button.textContent = "Show";
         }
     });
-}
+});
 
 if (loginForm) {
     loginForm.addEventListener("submit", function(e){
@@ -53,35 +68,31 @@ if (loginForm) {
 
 if (signupBtn) {
     signupBtn.hidden = false;
+
     signupBtn.addEventListener("click", function(e){
+        e.preventDefault();
+        window.location.href = "Register.html";
+    });
+}
+
+var registerForm = document.querySelector(".auth-card form");
+
+if (registerForm && !loginForm) {
+    registerForm.addEventListener("submit", function(e){
         e.preventDefault();
         goToAccount();
     });
 }
 
-document.querySelectorAll(".Loginbtn:not(#logoutBtn), .Registerbtn").forEach(function(button){
-    button.addEventListener("click", function(e){
-        e.preventDefault();
-        goToAccount();
-    });
-});
-
-const logoutBtn = document.getElementById("logoutBtn");
+var logoutBtn = document.getElementById("logoutBtn");
 
 if (logoutBtn) {
-    logoutBtn.addEventListener("click", () => {
+    logoutBtn.addEventListener("click", function(){
         localStorage.removeItem("loggedInUser");
         localStorage.removeItem("novaSession");
         sessionStorage.clear();
         window.location.href = "login.html";
     });
-}
-function showHome() {
-    window.location.href = "index.html";
-}
-
-function showLogin() {
-    window.location.href = "login.html";
 }
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -109,8 +120,8 @@ document.addEventListener("DOMContentLoaded", function () {
         let filteredTransactions = transactions.filter(function (row) {
 
             const name = row.cells[0].textContent.toLowerCase();
-            const card = row.dataset.card;
-            const type = row.dataset.type;
+            const card = row.dataset.card || "";
+            const type = row.dataset.type || "";
 
             const matchesSearch =
                 name.includes(searchValue) ||
@@ -140,8 +151,10 @@ document.addEventListener("DOMContentLoaded", function () {
             transactionList.appendChild(row);
         });
 
-        transactionCount.textContent =
-            `Showing ${filteredTransactions.length} of ${transactions.length} transactions`;
+        if (transactionCount) {
+            transactionCount.textContent =
+                `Showing ${filteredTransactions.length} of ${transactions.length} transactions`;
+        }
     }
 
     searchInput.addEventListener("input", filterTransactions);
@@ -228,6 +241,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function setMessage(element, text, isError) {
+        if (!element) {
+            return;
+        }
+
         element.textContent = text;
         element.style.color = isError ? "#c62f2f" : "";
     }
@@ -301,7 +318,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             button.style.top = position + "px";
             button.style.zIndex = index + 1;
-
             button.style.setProperty("--rot", isFront ? "-4deg" : "-5deg");
 
             button.innerHTML =
@@ -320,8 +336,12 @@ document.addEventListener("DOMContentLoaded", function () {
             stack.insertBefore(button, stat);
         });
 
-        document.getElementById("pfCount").textContent =
-            cards.length + (cards.length === 1 ? " card" : " cards");
+        var count = document.getElementById("pfCount");
+
+        if (count) {
+            count.textContent =
+                cards.length + (cards.length === 1 ? " card" : " cards");
+        }
 
         var front = findSelected();
 
@@ -334,7 +354,7 @@ document.addEventListener("DOMContentLoaded", function () {
             removeBtn.disabled = !front;
         }
     }
-    
+
     function updateTotals() {
         var debit = 0;
         var credit = 0;
@@ -354,12 +374,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
         var total = debit + credit;
 
-        document.getElementById("pfFunds").textContent = money(debit);
-        document.getElementById("pfPower2").textContent = money(total);
-        document.getElementById("pf-power").textContent = money(total);
-        document.getElementById("pfDebit").textContent = money(debit);
-        document.getElementById("pfCredit").textContent = money(credit);
-        document.getElementById("pfFrozen").textContent = money(frozen);
+        var elements = {
+            pfFunds: debit,
+            pfPower2: total,
+            "pf-power": total,
+            pfDebit: debit,
+            pfCredit: credit,
+            pfFrozen: frozen
+        };
+
+        Object.keys(elements).forEach(function (id) {
+            var element = document.getElementById(id);
+
+            if (element) {
+                element.textContent = money(elements[id]);
+            }
+        });
 
         showChart();
     }
@@ -392,6 +422,11 @@ document.addEventListener("DOMContentLoaded", function () {
     function updateSelects() {
         var from = document.getElementById("sFrom");
         var to = document.getElementById("sTo");
+        var nameBox = document.getElementById("sNameBox");
+
+        if (!from || !to || !nameBox) {
+            return;
+        }
 
         var oldFrom = from.value;
 
@@ -416,12 +451,15 @@ document.addEventListener("DOMContentLoaded", function () {
             from.value = oldFrom;
         }
 
-        document.getElementById("sNameBox").style.display =
-            to.value === "other" ? "flex" : "none";
+        nameBox.style.display = to.value === "other" ? "flex" : "none";
     }
 
     function showTransactions() {
         var area = document.getElementById("pfTx");
+
+        if (!area) {
+            return;
+        }
 
         area.innerHTML = "";
 
@@ -457,12 +495,13 @@ document.addEventListener("DOMContentLoaded", function () {
         var name = document.getElementById("cName").value.trim();
         var number = document.getElementById("cNumri").value.trim();
         var type = document.getElementById("cType").value;
-        var balance = Number(document.getElementById("cBalance").value);
+        var balanceInput = document.getElementById("cBalance");
+        var balance = Number(balanceInput.value);
 
         var digits = number.replace(/\D/g, "");
 
         if (!name || digits.length < 12 || digits.length > 19 ||
-            document.getElementById("cBalance").value.trim() === "" ||
+            balanceInput.value.trim() === "" ||
             !Number.isFinite(balance) || balance < 0) {
 
             setMessage(document.getElementById("addMsg"),
@@ -534,10 +573,17 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    document.getElementById("sTo").addEventListener("change", function () {
-        document.getElementById("sNameBox").style.display =
-            this.value === "other" ? "flex" : "none";
-    });
+    var toSelect = document.getElementById("sTo");
+
+    if (toSelect) {
+        toSelect.addEventListener("change", function () {
+            var nameBox = document.getElementById("sNameBox");
+
+            if (nameBox) {
+                nameBox.style.display = this.value === "other" ? "flex" : "none";
+            }
+        });
+    }
 
     sendForm.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -546,6 +592,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var toId = document.getElementById("sTo").value;
         var amountText = document.getElementById("sAmount").value.trim();
         var amount = Number(amountText);
+
         var fromCard = cards.find(function (card) {
             return card.id === fromId;
         });
@@ -614,7 +661,11 @@ document.addEventListener("DOMContentLoaded", function () {
         setMessage(message, "Money sent successfully.", false);
         sendForm.reset();
 
-        document.getElementById("sNameBox").style.display = "flex";
+        var nameBox = document.getElementById("sNameBox");
+
+        if (nameBox) {
+            nameBox.style.display = "flex";
+        }
     });
 
     showCards();
