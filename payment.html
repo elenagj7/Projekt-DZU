@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Payment</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+
+    <div class="Navigation">
+        <header class="header">
+            <h3 onclick="showHome()">Nova Payment</h3>
+            <nav class="navbar">
+                <a href="">Account</a>
+                <a href="">Payment</a>
+                <a href="">Transactions</a>
+            </nav>
+            <div class="Buttons">
+                <a href="login.html"><button class="Loginbtn">Login</button></a>
+                <a href=""><button class="Registerbtn">Register</button></a>
+            </div>
+        </header>
+    </div>
+    <div class="section">
+        <h2>Payment</h2>
+        <p>Pay your bills in seconds with any card</p>
+        <div class="features">
+            <section class="box" id="payment">
+                <p>Paid this month</p>
+                <h3>-$156.80</h3>
+            </section>
+            <section class="box" id="payment">
+                <p>Bills paid</p>
+                <h3>5</h3>
+            </section>
+            <section class="box" id="payment">
+                <p>Fees</p>
+                <h3>$0.00</h3>
+            </section>
+        </div>
+    </div>
+
+    <div class="login-page">
+        <main class="payment-main">
+            <div class="auth-card" id="payment-form">
+                <form>
+                    <h1>Pay a bill</h1>
+                    <label>Biller
+                        <select name="" id="">
+                            <option value="1">City electric</option>
+                            <option value="2">City water</option>
+                            <option value="3">Gas supply</option>
+                            <option value="4">Internet and TV</option>
+                            <option value="5">Mobile plan</option>
+                        </select>
+                    </label>
+                    <label>Reference Number
+                        <input type="text"></label>
+                    <label>Amount
+                        <input type="text" placeholder="$48.30" disabled>
+                    </label>
+                    <label>Pay with
+                        <select>
+                            <option value="1">Main Account</option>
+                        </select></label>
+                    <div class="form-text">
+                        <p>Fee</p>
+                        <h3>$0.00</h3>
+                    </div>
+                    <div class="form-text">
+                        <p>Total</p>
+                        <h3>$48.30</h3>
+                    </div>
+                    <br>
+                    <button class="btn primary wide">Pay</button>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
