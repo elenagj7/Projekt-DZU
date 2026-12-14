@@ -192,7 +192,12 @@ body{
 
 #payment-form{
     width: 35rem;
-    padding: 30p;
+    padding: 30px;
+}
+
+#register-form{
+    width: 60rem;
+    padding: 30px;
 }
 
 #info{
@@ -202,10 +207,11 @@ body{
 .payment-main{
     display: flex;
     padding: 25px;
+    gap: 25px;
 }
 
 
-.form-text{
+.form-items{
     display: flex;
     justify-content: space-between;
     padding: 15px;
@@ -214,13 +220,8 @@ body{
     border-top-color: #e3defa;
 }
 
-.footer{
-    border-top: 1px;
-    border-top-style: solid;
-    border-top-color: #e3defa;
-    font-family: "DM Sans", sans-serif;
-    color: #5e5a85;
-    padding-left: 20px;
+.form-text p{
+    color: #6f6b94;
 }
 
 :root{
@@ -313,7 +314,7 @@ body{
 .auth-card{
     width: min(480px,100%);
     background: #fff;
-    border: 1px solid var(--line);
+    border: 2px solid var(--line);
     border-radius: 20px;
     padding: 36px;
 }
@@ -438,6 +439,7 @@ body{
 .header h3{
     cursor: pointer;
 }
+
 .footer{
     text-align: center;
     padding: 16px;
