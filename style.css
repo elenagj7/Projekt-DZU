@@ -447,6 +447,548 @@ body{
     font-size: 12px;
 }
 
+.pf-page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 20px 0;
+    padding: 0 38px;
+    color: #101044;
+    font-family: "DM Sans", sans-serif;
+}
+
+.pf-title {
+    margin: 18px 0 20px;
+}
+
+.pf-title h1 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.pf-title p {
+    color: #5b5880;
+    font-size: 18px;
+}
+
+.pf-row {
+    display: grid;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.pf-top,
+.pf-bottom {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+}
+
+.pf-panel {
+    min-width: 0;
+    background: white;
+    border-radius: 36px;
+    padding: 32px;
+    border: 2px solid #e6e3f8;
+    box-shadow: none;
+}
+
+.pf-panel h2 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #0a0a14;
+    margin-bottom: 14px;
+}
+
+.pf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pf-head h2 {
+    margin-bottom: 0;
+}
+
+#pfCount {
+    color: #5b5880;
+    font-size: 16px;
+}
+
+.pf-stack {
+    position: relative;
+    height: 365px;
+    margin-top: 10px;
+}
+
+.pf-card {
+    position: absolute;
+    left: 2%;
+    width: 96%;
+    height: 165px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 22px;
+    padding: 20px 24px;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 12px 25px rgba(35, 24, 100, 0.2);
+    font-family: "DM Sans", sans-serif;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.pf-card.debit-main {
+    background: linear-gradient(125deg, #5635e9, #4020c9);
+}
+
+.pf-card.debit-savings {
+    background: linear-gradient(125deg, #159d83, #078d77);
+}
+
+.pf-card.credit-travel {
+    background: linear-gradient(125deg, #e4513c, #c93d2e);
+}
+
+.pf-card.other-card {
+    background: linear-gradient(125deg, #5140c9, #30219d);
+}
+
+.pf-card-type {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.pf-card-name {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    margin-top: auto;
+    margin-bottom: 4px;
+    line-height: 1.2;
+}
+
+.pf-card-number {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.7px;
+    opacity: 0.85;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.pf-card-balance {
+    display: block;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    line-height: 1.1;
+}
+
+.pf-stack .pf-stat {
+    position: absolute;
+    bottom: 0;
+    box-sizing: border-box;
+    width: 49%;
+    min-height: 69px;
+    padding: 10px 12px;
+    background: white;
+    border: 2px solid #e6e3f8;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.pf-stack .pf-stat:nth-last-child(2) {
+    left: 0;
+}
+
+.pf-stack .pf-stat:last-child {
+    right: 0;
+}
+
+.pf-stat span {
+    font-size: 13px;
+    color: #5b5880;
+    white-space: nowrap;
+}
+
+.pf-stat b {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.pf-power {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.pf-power-left {
+    padding-right: 24px;
+    border-right: 2px solid #e6e3f8;
+}
+
+.pf-small {
+    color: #5b5880;
+    font-size: 16px;
+}
+
+.pf-big {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 48px;
+    color: #4b27ed;
+    font-weight: 800;
+    margin: 10px 0 17px;
+    white-space: nowrap;
+}
+
+.pf-metter {
+    display: flex;
+    width: 100%;
+    height: 13px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e9e5f7;
+}
+
+#pfMeterDebit {
+    background: #4c25ed;
+    width: 62%;
+}
+
+#pfMetterCredit {
+    background: #159d83;
+    flex: 1;
+}
+
+.pf-power-right {
+    display: flex;
+    flex-direction: column;
+}
+
+.pf-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 2px solid #e6e3f8;
+    font-size: 16px;
+    gap: 12px;
+}
+
+.pf-line:last-child {
+    border-bottom: none;
+}
+
+.pf-line span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.pf-line b {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.dot {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+}
+
+.d1 {
+    background: #4b27ed;
+}
+
+.d2 {
+    background: #159d83;
+}
+
+.d3 {
+    background: #b6addd;
+}
+
+.pf-chart {
+    height: 145px;
+    margin-top: 42px;
+    margin-bottom: 18px;
+    padding: 16px 12px 0;
+    border-bottom: 2px solid #e6e3f8;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.pf-chart-item {
+    flex: 1;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.pf-chart-value {
+    font-size: 12px;
+    font-weight: 500;
+    color: #7c8290;
+    margin-bottom: 8px;
+}
+
+.pf-chart-bar {
+    width: 40px;
+    min-height: 8px;
+    background: #5433ff;
+    border-radius: 8px 8px 0 0;
+    transition: height 0.3s ease;
+}
+
+.pf-chart-name {
+    position: absolute;
+    bottom: -24px;
+    font-size: 12px;
+    color: #5b5880;
+    text-align: center;
+}
+
+.pf-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pf-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #0a0a14;
+}
+
+.pf-form input,
+.pf-form select {
+    width: 100%;
+    height: 50px;
+    border: 2px solid #efeafe;
+    border-radius: 16px;
+    background: #efeafe;
+    padding: 0 20px;
+    color: #1b1054;
+    font-size: 16px;
+    font-weight: 400;
+    font-family: "DM Sans", sans-serif;
+    box-sizing: border-box;
+}
+
+.pf-form select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 40px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230f0a4a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 10px;
+    background-position: right 14px center;
+}
+
+.pf-form input:focus,
+.pf-form select:focus {
+    outline: 2px solid #6242ef;
+}
+
+.pf-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-items: end;
+}
+
+.pf-two > * {
+    min-width: 0;
+}
+
+.pf-btn {
+    border: none;
+    border-radius: 999px;
+    height: 50px;
+    padding: 0 26px;
+    background: #4c25ed;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: "DM Sans", sans-serif;
+}
+
+.pf-btn:hover {
+    background: #3616c9;
+}
+
+.pf-btn.wide {
+    width: 100%;
+}
+
+.pf-msg {
+    min-height: 18px;
+    font-size: 14px;
+    color: #16866f;
+}
+
+#pfTx {
+    margin-top: 12px;
+    border-top: 2px solid #e6e3f8;
+    overflow-x: auto;
+}
+
+.pf-tx-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 15px;
+    padding: 16px 15px;
+    border-bottom: 2px solid #e6e3f8;
+    font-size: 16px;
+}
+
+.pf-tx-row:last-child {
+    border-bottom: none;
+}
+
+.pf-tx-row b {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.pf-tx-row b:first-child {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.pf-tx-row span {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 13px;
+    color: #625d82;
+}
+
+.pf-tx-row b:last-child {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+.pf-head button {
+    border: none;
+    background: #f1edff;
+    color: #4824df;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: "DM Sans", sans-serif;
+}
+
+.footer {
+    font-family: "DM Sans", sans-serif;
+}
+
+@media (max-width: 850px) {
+    .pf-top,
+    .pf-bottom {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pf-stack {
+        height: 360px;
+    }
+}
+
+@media (max-width: 520px) {
+    .pf-page {
+        padding: 0 16px;
+    }
+
+    .pf-panel {
+        padding: 22px 20px;
+        border-radius: 26px;
+    }
+
+    .pf-panel h2 {
+        font-size: 26px;
+    }
+
+    .pf-title h1 {
+        font-size: 34px;
+    }
+
+    .pf-stat span {
+        font-size: 12px;
+    }
+
+    .pf-stat b {
+        font-size: 17px;
+    }
+
+    .pf-form input,
+    .pf-form select {
+        height: 46px;
+        padding: 0 16px;
+        font-size: 15px;
+    }
+
+    .pf-power {
+        grid-template-columns: 1fr;
+    }
+
+    .pf-power-left {
+        border-right: none;
+        border-bottom: 2px solid #e6e3f8;
+        padding: 0 0 18px;
+    }
+
+    .pf-big {
+        font-size: 39px;
+    }
+
+    .pf-two {
+        gap: 9px;
+    }
+
+    .pf-card {
+        height: 155px;
+    }
+
+    .pf-card-balance {
+        font-size: 25px;
+    }
+
+    .pf-chart-name {
+        font-size: 11px;
+    }
+}
 
 .transactions-page {
     padding: 20px 4%;
@@ -686,4 +1228,43 @@ body{
 .transaction-footer {
     font-size: 12px;
 }
+.balance-chart {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 135px;
+  margin-top: 24px;
+  padding: 20px 16px 0;
+  border-bottom: 1px solid #eef0f4;
+}
 
+.chart-bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  width: 56px;
+}
+
+.bar-value {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #7c8290;
+  margin-bottom: 8px;
+}
+
+.bar-fill {
+  width: 38px;
+  background-color: #5433ff;
+  border-radius: 8px 8px 0 0;
+  transition: height 0.3s ease;
+}
+
+.bar-label {
+  font-size: 0.75rem;
+  color: #8c93a0;
+  margin-top: 8px;
+  position: relative;
+  top: 22px;
+}

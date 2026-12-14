@@ -14,148 +14,68 @@ function ndrroImg(){
     }
 }
 
-document.body.addEventListener('load', ndrroImg());
+if (document.getElementById("slideshow")) {
+    ndrroImg();
+}
 
 
-var afterLogin = "index.html";
-var sessionKey = "nova-payment-v1";
-var usersKey = "nova-users";
+var accountPage = "account.html";
+
+function goToAccount(){
+    window.location.href = accountPage;
+}
 
 var loginForm = document.getElementById("loginForm");
-var emailInput = document.getElementById("email");
 var passInput = document.getElementById("pass");
-var rememberBox = document.getElementById("remember");
-var errorText = document.getElementById("err");
 var toggleBtn = document.querySelector("[data-toggle]");
 var signupBtn = document.getElementById("signupBtn");
 
-function showError(msg){
-    errorText.textContent = msg;
-}
+if (toggleBtn && passInput) {
+    toggleBtn.addEventListener("click", function (e) {
+        e.preventDefault();
 
-function getUsers(){
-    return JSON.parse(localStorage.getItem(usersKey)) || [];
-}
-
-
-function hash(text){
-    var h = 5381;
-    for (var c of text){
-        h = (h * 33 ^ c.charCodeAt(0)) >>> 0;
-    }
-    return String(h);
-}
-
-
-function startSession(account){
-    var data = JSON.parse(localStorage.getItem(sessionKey)) || {};
-    data.user = account;
-    localStorage.setItem(sessionKey, JSON.stringify(data));
-}
-
-
-toggleBtn.addEventListener("click", function(){
-    passInput.type = passInput.type === "password" ? "text" : "password";
-
-    if (passInput.type === "text"){
-        toggleBtn.textContent = "Hide";
-    } else {
-        toggleBtn.textContent = "Show";
-    }
-});
-
-
-var savedEmail = localStorage.getItem("nova-remember");
-if (savedEmail){
-    emailInput.value = savedEmail;
-    rememberBox.checked = true;
-}
-
-loginForm.addEventListener("submit", function(e){
-    e.preventDefault();
-    signupBtn.hidden = true;
-
-    var email = emailInput.value.trim().toLowerCase();
-    var pass = passInput.value;
-
-    if (!/^\S+@\S+\.\S+$/.test(email)){
-        showError("Enter a valid email address.");
-        return;
-    }
-    if (!pass){
-        showError("Enter your password.");
-        return;
-    }
-
-
-    var account = null;
-    var emailFound = false;
-    var allUsers = getUsers();
-    for (var k = 0; k < allUsers.length; k++){
-        if (allUsers[k].email === email){
-            emailFound = true;
-            if (allUsers[k].pass === hash(pass)){
-                account = allUsers[k];
-            }
-        }
-    }
-
-    if (!account){
-        if (emailFound){
-            showError("Wrong password.");
+        if (passInput.type === "password") {
+            passInput.type = "text";
+            toggleBtn.textContent = "Hide";
         } else {
-            showError("No account with this email yet.");
-            signupBtn.hidden = false;
+            passInput.type = "password";
+            toggleBtn.textContent = "Show";
         }
-        return;
-    }
+    });
+}
 
-    if (rememberBox.checked){
-        localStorage.setItem("nova-remember", email);
-    } else {
-        localStorage.removeItem("nova-remember");
-    }
+if (loginForm) {
+    loginForm.addEventListener("submit", function(e){
+        e.preventDefault();
+        goToAccount();
+    });
+}
 
-    startSession(account);
-    location.href = afterLogin;
+if (signupBtn) {
+    signupBtn.hidden = false;
+    signupBtn.addEventListener("click", function(e){
+        e.preventDefault();
+        goToAccount();
+    });
+}
+
+document.querySelectorAll(".Loginbtn:not(#logoutBtn), .Registerbtn").forEach(function(button){
+    button.addEventListener("click", function(e){
+        e.preventDefault();
+        goToAccount();
+    });
 });
 
+const logoutBtn = document.getElementById("logoutBtn");
 
-emailInput.addEventListener("input", function(){
-    signupBtn.hidden = true;
-});
-
-signupBtn.addEventListener("click", function(){
-    var email = emailInput.value.trim().toLowerCase();
-    var pass = passInput.value;
-
-    if (!/^\S+@\S+\.\S+$/.test(email)){
-        showError("Enter a valid email address.");
-        return;
-    }
-
-    if (!pass){
-        showError("Enter your password.");
-        return;
-    }
-
-    var allUsers = getUsers();
-
-    for (var k = 0; k < allUsers.length; k++){
-        if (allUsers[k].email === email){
-            showError("This email already has an account.");
-            return;
-        }
-    }
-
-    var account = { name: email.split("@")[0], email: email, pass: hash(pass) };
-    allUsers.push(account);
-    localStorage.setItem(usersKey, JSON.stringify(allUsers));
-
-    startSession(account);
-    location.href = afterLogin;
-});
-
+if (logoutBtn) {
+    logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem("loggedInUser");
+        localStorage.removeItem("novaSession");
+        sessionStorage.clear();
+        window.location.href = "login.html";
+    });
+}
 function showHome() {
     window.location.href = "index.html";
 }
@@ -163,9 +83,6 @@ function showHome() {
 function showLogin() {
     window.location.href = "login.html";
 }
-
-
-
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -240,5 +157,469 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     filterTransactions();
+
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    var cardsKey = "nova-cards";
+    var transactionsKey = "nova-portfolio-transactions";
+
+    var stack = document.querySelector(".pf-stack");
+    var chart = document.getElementById("pfChart");
+    var addForm = document.getElementById("addCardForm");
+    var sendForm = document.getElementById("sendForm");
+    var freezeBtn = document.getElementById("freezeBtn");
+    var removeBtn = document.getElementById("removeBtn");
+
+    if (!stack || !chart || !addForm || !sendForm) {
+        return;
+    }
+
+    var savedCards = localStorage.getItem(cardsKey);
+    var cards = savedCards ? JSON.parse(savedCards) : null;
+    var transactions = JSON.parse(localStorage.getItem(transactionsKey)) || [];
+
+    if (!cards) {
+        cards = [
+            {
+                id: 1,
+                name: "Travel card",
+                number: "5555 1234 9876 4321",
+                type: "Credit",
+                balance: 4550
+            },
+            {
+                id: 2,
+                name: "Savings",
+                number: "5555 1234 9876 1111",
+                type: "Debit",
+                balance: 5200
+            },
+            {
+                id: 3,
+                name: "Main account",
+                number: "5555 1234 9876 4242",
+                type: "Debit",
+                balance: 2480.50
+            }
+        ];
+
+        localStorage.setItem(cardsKey, JSON.stringify(cards));
+    }
+
+    var selectedCard = 3;
+
+    function money(value) {
+        return "$" + Number(value).toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function round2(value) {
+        return Math.round(value * 100) / 100;
+    }
+
+    function esc(text) {
+        return String(text).replace(/[&<>"']/g, function (ch) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+        });
+    }
+
+    function setMessage(element, text, isError) {
+        element.textContent = text;
+        element.style.color = isError ? "#c62f2f" : "";
+    }
+
+    function findSelected() {
+        return cards.find(function (card) {
+            return card.id === selectedCard;
+        });
+    }
+
+    function saveData() {
+        localStorage.setItem(cardsKey, JSON.stringify(cards));
+        localStorage.setItem(transactionsKey, JSON.stringify(transactions));
+    }
+
+    function cardClass(card) {
+        if (card.name.toLowerCase().includes("travel")) {
+            return "credit-travel";
+        }
+
+        if (card.name.toLowerCase().includes("saving")) {
+            return "debit-savings";
+        }
+
+        if (card.type === "Credit") {
+            return "credit-travel";
+        }
+
+        if (card.name.toLowerCase().includes("main")) {
+            return "debit-main";
+        }
+
+        return "other-card";
+    }
+
+    function showCards() {
+        var oldCards = stack.querySelectorAll(".pf-card");
+
+        oldCards.forEach(function (card) {
+            card.remove();
+        });
+
+        if (cards.length && !findSelected()) {
+            selectedCard = cards[cards.length - 1].id;
+        }
+
+        var stat = stack.querySelector(".pf-stat");
+
+        var otherCards = cards.filter(function (card) {
+            return card.id !== selectedCard;
+        });
+
+        var frontCard = findSelected();
+
+        var order = otherCards.concat(frontCard ? [frontCard] : []);
+
+        var step = Math.min(48, Math.floor(96 / Math.max(otherCards.length, 1)));
+
+        order.forEach(function (card, index) {
+            var button = document.createElement("button");
+            button.type = "button";
+            button.className = "pf-card " + cardClass(card) +
+                (card.frozen ? " is-frozen" : "");
+
+            var isFront = card.id === selectedCard;
+            var position = index * step;
+
+            if (isFront) {
+                position = 100;
+            }
+
+            button.style.top = position + "px";
+            button.style.zIndex = index + 1;
+
+            button.style.setProperty("--rot", isFront ? "-4deg" : "-5deg");
+
+            button.innerHTML =
+                '<span class="pf-card-name">' + esc(card.name) + '</span>' +
+                '<span class="pf-card-type">' + card.type +
+                (card.frozen ? " · Frozen" : "") + '</span>' +
+                '<span class="pf-card-number">Balance &nbsp; •••• ' +
+                card.number.replace(/\D/g, "").slice(-4) + '</span>' +
+                '<span class="pf-card-balance">' + money(card.balance) + '</span>';
+
+            button.addEventListener("click", function () {
+                selectedCard = card.id;
+                showCards();
+            });
+
+            stack.insertBefore(button, stat);
+        });
+
+        document.getElementById("pfCount").textContent =
+            cards.length + (cards.length === 1 ? " card" : " cards");
+
+        var front = findSelected();
+
+        if (freezeBtn) {
+            freezeBtn.disabled = !front;
+            freezeBtn.textContent = front && front.frozen ? "Unfreeze card" : "Freeze card";
+        }
+
+        if (removeBtn) {
+            removeBtn.disabled = !front;
+        }
+    }
+    
+    function updateTotals() {
+        var debit = 0;
+        var credit = 0;
+        var frozen = 0;
+
+        cards.forEach(function (card) {
+            var value = Number(card.balance);
+
+            if (card.frozen) {
+                frozen += value;
+            } else if (card.type === "Debit") {
+                debit += value;
+            } else {
+                credit += value;
+            }
+        });
+
+        var total = debit + credit;
+
+        document.getElementById("pfFunds").textContent = money(debit);
+        document.getElementById("pfPower2").textContent = money(total);
+        document.getElementById("pf-power").textContent = money(total);
+        document.getElementById("pfDebit").textContent = money(debit);
+        document.getElementById("pfCredit").textContent = money(credit);
+        document.getElementById("pfFrozen").textContent = money(frozen);
+
+        showChart();
+    }
+
+    function showChart() {
+        chart.innerHTML = "";
+
+        var highest = Math.max(...cards.map(function (card) {
+            return Number(card.balance);
+        }), 1);
+
+        cards.forEach(function (card) {
+            var item = document.createElement("div");
+            item.className = "pf-chart-item";
+
+            var height = Math.max(8, Number(card.balance) / highest * 115);
+
+            item.innerHTML =
+                '<span class="pf-chart-value">' +
+                money(card.balance).replace(".00", "") +
+                '</span>' +
+                '<div class="pf-chart-bar" style="height:' +
+                height + 'px"></div>' +
+                '<span class="pf-chart-name">' + esc(card.name) + '</span>';
+
+            chart.appendChild(item);
+        });
+    }
+
+    function updateSelects() {
+        var from = document.getElementById("sFrom");
+        var to = document.getElementById("sTo");
+
+        var oldFrom = from.value;
+
+        from.innerHTML = "";
+        to.innerHTML = '<option value="other">Other person</option>';
+
+        cards.forEach(function (card) {
+            var fromOption = document.createElement("option");
+            fromOption.value = card.id;
+            fromOption.textContent = card.name;
+            from.appendChild(fromOption);
+
+            var toOption = document.createElement("option");
+            toOption.value = card.id;
+            toOption.textContent = card.name;
+            to.appendChild(toOption);
+        });
+
+        if (cards.some(function (card) {
+            return String(card.id) === oldFrom;
+        })) {
+            from.value = oldFrom;
+        }
+
+        document.getElementById("sNameBox").style.display =
+            to.value === "other" ? "flex" : "none";
+    }
+
+    function showTransactions() {
+        var area = document.getElementById("pfTx");
+
+        area.innerHTML = "";
+
+        if (transactions.length === 0) {
+            area.textContent = "No transactions yet.";
+            return;
+        }
+
+        transactions.slice(0, 5).forEach(function (transaction) {
+            var row = document.createElement("div");
+            row.className = "pf-tx-row";
+
+            var name = document.createElement("b");
+            name.textContent = transaction.name;
+
+            var date = document.createElement("span");
+            date.textContent = transaction.date;
+
+            var amount = document.createElement("b");
+            amount.textContent = transaction.amount;
+
+            row.appendChild(name);
+            row.appendChild(date);
+            row.appendChild(amount);
+
+            area.appendChild(row);
+        });
+    }
+
+    addForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        var name = document.getElementById("cName").value.trim();
+        var number = document.getElementById("cNumri").value.trim();
+        var type = document.getElementById("cType").value;
+        var balance = Number(document.getElementById("cBalance").value);
+
+        var digits = number.replace(/\D/g, "");
+
+        if (!name || digits.length < 12 || digits.length > 19 ||
+            document.getElementById("cBalance").value.trim() === "" ||
+            !Number.isFinite(balance) || balance < 0) {
+
+            setMessage(document.getElementById("addMsg"),
+                "Please enter valid card details.", true);
+            return;
+        }
+
+        var newCard = {
+            id: Date.now(),
+            name: name,
+            number: number,
+            type: type,
+            balance: balance,
+            frozen: false
+        };
+
+        cards.push(newCard);
+        selectedCard = newCard.id;
+
+        saveData();
+        showCards();
+        updateTotals();
+        updateSelects();
+
+        setMessage(document.getElementById("addMsg"),
+            "Card added successfully.", false);
+
+        addForm.reset();
+    });
+
+    if (freezeBtn) {
+        freezeBtn.addEventListener("click", function () {
+            var card = findSelected();
+
+            if (!card) {
+                return;
+            }
+
+            card.frozen = !card.frozen;
+
+            saveData();
+            showCards();
+            updateTotals();
+        });
+    }
+
+    if (removeBtn) {
+        removeBtn.addEventListener("click", function () {
+            var card = findSelected();
+
+            if (!card) {
+                return;
+            }
+
+            if (!confirm('Remove "' + card.name + '"?')) {
+                return;
+            }
+
+            cards = cards.filter(function (item) {
+                return item.id !== card.id;
+            });
+
+            selectedCard = cards.length ? cards[cards.length - 1].id : null;
+
+            saveData();
+            showCards();
+            updateTotals();
+            updateSelects();
+        });
+    }
+
+    document.getElementById("sTo").addEventListener("change", function () {
+        document.getElementById("sNameBox").style.display =
+            this.value === "other" ? "flex" : "none";
+    });
+
+    sendForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        var fromId = Number(document.getElementById("sFrom").value);
+        var toId = document.getElementById("sTo").value;
+        var amountText = document.getElementById("sAmount").value.trim();
+        var amount = Number(amountText);
+        var fromCard = cards.find(function (card) {
+            return card.id === fromId;
+        });
+
+        var toCard = cards.find(function (card) {
+            return card.id === Number(toId);
+        });
+
+        var recipient = document.getElementById("sName").value.trim();
+        var message = document.getElementById("sebdMsg");
+
+        if (!fromCard || amountText === "" ||
+            !Number.isFinite(amount) || amount <= 0) {
+            setMessage(message, "Enter a valid amount.", true);
+            return;
+        }
+
+        if (fromCard.frozen) {
+            setMessage(message, "This card is frozen.", true);
+            return;
+        }
+
+        if (fromCard.balance < amount) {
+            setMessage(message, "Not enough money on this card.", true);
+            return;
+        }
+
+        if (toId !== "other" && (!toCard || toCard.id === fromCard.id)) {
+            setMessage(message, "Choose a different card.", true);
+            return;
+        }
+
+        if (toCard && toCard.frozen) {
+            setMessage(message, "The other card is frozen.", true);
+            return;
+        }
+
+        if (toId === "other" && !recipient) {
+            setMessage(message, "Enter the recipient's name.", true);
+            return;
+        }
+
+        fromCard.balance = round2(fromCard.balance - amount);
+
+        var transactionName;
+
+        if (toCard) {
+            toCard.balance = round2(toCard.balance + amount);
+            transactionName = "Transfer to " + toCard.name;
+        } else {
+            transactionName = "Sent to " + recipient;
+        }
+
+        transactions.unshift({
+            name: transactionName,
+            date: new Date().toLocaleDateString(),
+            amount: "-" + money(amount)
+        });
+
+        saveData();
+        showCards();
+        updateTotals();
+        updateSelects();
+        showTransactions();
+
+        setMessage(message, "Money sent successfully.", false);
+        sendForm.reset();
+
+        document.getElementById("sNameBox").style.display = "flex";
+    });
+
+    showCards();
+    updateTotals();
+    updateSelects();
+    showTransactions();
 
 });

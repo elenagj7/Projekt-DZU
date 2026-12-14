@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nova Payment - Portfolio</title>
+    <title>Nova Payment - Account</title>
     <link rel="stylesheet" href="style.css">
     <script src="main.js" defer></script>
 </head>
@@ -12,12 +12,11 @@
         <header class="header">
             <h3 onclick="window.scrollTo(0,0)">Nova Payment</h3>
             <nav class="navbar">
-                <a href="index.html" class="active">Account</a>
-                <a href="#send">Payments</a>
-                <a href="transactions.html">Transactions</a>
+                <a href="Account.html" class="active">Account</a>
+                <a href="payment.html">Payment</a>
+                <a href="Transactions.html">Transactions</a>
             </nav>
             <div class="Buttons">
-                <span id="pfUser"></span>
                 <button class="Loginbtn" id="logoutBtn">Log out</button>
             </div>
         </header>
@@ -50,40 +49,57 @@
             </section>
 
             <section class="pf-panel">
-                <h2>Your buying power</h2>
+    <h2>Your buying power</h2>
 
-                <div class="pf-power">
-                    <div class="pf-power-left">
-                        <span class="pf-small">You can spend today</span>
-                        <div class="pf-big" id="pf-power"></div>
-                        <div class="pf-metter">
-                            <span id="pfMeterDebit"></span>
-                            <span id="pfMetterCredit"></span>
-                        </div>
-                    </div>
-
-                    <div class="pf-power-right">
-                        <div class="pf-line">
-                            <span><i class="dot d1"></i>Money in debit cards</span>
-                            <b id="pfDebit"></b>
-                        </div>
-
-                        <div class="pf-line">
-                            <span><i class="dot d2"></i>Available credit</span>
-                            <b id="pfCredit"></b>
-                        </div>
-
-                        <div class="pf-line">
-                            <span><i class="dot d3"></i>On frozen cards</span>
-                            <b>$0.00</b>
-                        </div>
-                    </div>
-                </div>
-                <div class="pf-chart" id="pfChart"></div>
-            </section>
+    <div class="pf-power">
+        <div class="pf-power-left">
+            <span class="pf-small">You can spend today</span>
+            <div class="pf-big" id="pf-power"></div>
+            <div class="pf-metter">
+                <span id="pfMeterDebit"></span>
+                <span id="pfMetterCredit"></span>
+            </div>
         </div>
 
-        <div class="pf-row pf-bottom">
+        <div class="pf-power-right">
+            <div class="pf-line">
+                <span><i class="dot d1"></i>Money in debit cards</span>
+                <b id="pfDebit"></b>
+            </div>
+
+            <div class="pf-line">
+                <span><i class="dot d2"></i>Available credit</span>
+                <b id="pfCredit"></b>
+            </div>
+
+            <div class="pf-line">
+                <span><i class="dot d3"></i>On frozen cards</span>
+                <b id="pfFrozen">$0.00</b>
+            </div>
+        </div>
+    </div>
+
+    <div class="pf-chart" id="pfChart">
+        <div class="pf-chart-item">
+            <span class="pf-chart-value">$2,480</span>
+            <div class="pf-chart-bar" style="height: 55px;"></div>
+            <span class="pf-chart-name">Main</span>
+        </div>
+
+        <div class="pf-chart-item">
+            <span class="pf-chart-value">$5,200</span>
+            <div class="pf-chart-bar" style="height: 115px;"></div>
+            <span class="pf-chart-name">Savings</span>
+        </div>
+
+        <div class="pf-chart-item">
+            <span class="pf-chart-value">$4,550</span>
+            <div class="pf-chart-bar" style="height: 100px;"></div>
+            <span class="pf-chart-name">Travel</span>
+        </div>
+ </section>
+</div>
+            <div class="pf-row pf-bottom">
             <section class="pf-panel">
                 <h2>Add a card</h2>
                 <form id="addCardForm" class="pf-form" novalidate>
@@ -149,7 +165,7 @@
     <div class="footer">
         <footer>
             <p>© 2026 Nova Payment.</p>
-             <p>Security · Instant transfers · Buying power</p>
+            <p>Security · Instant transfers · Buying power</p>
         </footer>
     </div>
 </body>
