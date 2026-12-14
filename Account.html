@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Payment - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <div class="Navigation">
+        <header class="header">
+            <h3 onclick="window.scrollTo(0,0)">Nova Payment</h3>
+            <nav class="navbar">
+                <a href="index.html" class="active">Account</a>
+                <a href="#send">Payments</a>
+                <a href="transactions.html">Transactions</a>
+            </nav>
+            <div class="Buttons">
+                <span id="pfUser"></span>
+                <button class="Loginbtn" id="logoutBtn">Log out</button>
+            </div>
+        </header>
+    </div>
+
+    <div class="pf-page">
+        <div class="pf-title">
+            <h1>Account</h1>
+            <p>Your cards and what you can spend today</p>
+        </div>
+
+        <div class="pf-row pf-top">
+            <section class="pf-panel">
+                <div class="pf-head">
+                    <h2>Your cards</h2>
+                    <span id="pfCount"></span>
+                </div>
+
+                <div class="pf-stack">
+                    <div class="pf-stat">
+                        <span>Funds in the hub</span>
+                        <b id="pfFunds"></b>
+                    </div>
+
+                    <div class="pf-stat">
+                        <span>Buying power</span>
+                        <b id="pfPower2"></b>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pf-panel">
+                <h2>Your buying power</h2>
+
+                <div class="pf-power">
+                    <div class="pf-power-left">
+                        <span class="pf-small">You can spend today</span>
+                        <div class="pf-big" id="pf-power"></div>
+                        <div class="pf-metter">
+                            <span id="pfMeterDebit"></span>
+                            <span id="pfMetterCredit"></span>
+                        </div>
+                    </div>
+
+                    <div class="pf-power-right">
+                        <div class="pf-line">
+                            <span><i class="dot d1"></i>Money in debit cards</span>
+                            <b id="pfDebit"></b>
+                        </div>
+
+                        <div class="pf-line">
+                            <span><i class="dot d2"></i>Available credit</span>
+                            <b id="pfCredit"></b>
+                        </div>
+
+                        <div class="pf-line">
+                            <span><i class="dot d3"></i>On frozen cards</span>
+                            <b>$0.00</b>
+                        </div>
+                    </div>
+                </div>
+                <div class="pf-chart" id="pfChart"></div>
+            </section>
+        </div>
+
+        <div class="pf-row pf-bottom">
+            <section class="pf-panel">
+                <h2>Add a card</h2>
+                <form id="addCardForm" class="pf-form" novalidate>
+                    <label>Card name
+                        <input id="cName" type="text" maxlength="30" placeholder="Main Account">
+                    </label>
+
+                    <label>Card number
+                        <input id="cNumri" type="text" maxlength="40" autocomplete="off" placeholder="5555 1234 9876 5432">
+                    </label>
+
+                    <div class="pf-two">
+                        <label>Card type
+                            <select id="cType">
+                                <option>Debit</option>
+                                <option>Credit</option>
+                            </select>
+                        </label>
+
+                        <label>Balance ($)
+                            <input id="cBalance" type="text" inputmode="decimal" placeholder="300">
+                        </label>
+                    </div>
+
+                    <button class="pf-btn wide" type="submit">Add card</button>
+                    <p class="pf-msg" id="addMsg"></p>
+                </form>
+            </section>
+
+            <section class="pf-panel" id="send">
+                <h2>Send money</h2>
+                <form id="sendForm" class="pf-form" novalidate>
+                    <div class="pf-two">
+                        <label>From <select id="sFrom"></select></label>
+                        <label>To <select id="sTo"></select></label>
+                    </div>
+
+                    <label id="sNameBox">Recipient name
+                        <input id="sName" type="text" maxlength="40" placeholder="">
+                    </label>
+
+                    <label>Amount ($)
+                        <input id="sAmount" type="text" inputmode="decimal" placeholder="50">
+                    </label>
+
+                    <button class="pf-btn" type="submit">Send now</button>
+                    <p class="pf-msg" id="sebdMsg"></p>
+                </form>
+            </section>
+        </div>
+
+        <section class="pf-panel">
+            <div class="pf-head">
+                <h2>Recent transactions</h2>
+                <button type="button" onclick="window.location.href='Transactions.html?card=Main%20account'">
+                    View transactions
+                   </button>
+            </div>
+            <div id="pfTx"></div>
+        </section>
+    </div>
+
+    <div class="footer">
+        <footer>
+            <p>© 2026 Nova Payment.</p>
+             <p>Security · Instant transfers · Buying power</p>
+        </footer>
+    </div>
+</body>
+</html>

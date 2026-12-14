@@ -163,3 +163,82 @@ function showHome() {
 function showLogin() {
     window.location.href = "login.html";
 }
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("searchTransaction");
+    const typeFilter = document.getElementById("typeFilter");
+    const cardFilter = document.getElementById("cardFilter");
+    const sortFilter = document.getElementById("sortFilter");
+    const transactionList = document.getElementById("transactionList");
+    const transactionCount = document.getElementById("transactionCount");
+
+    if (!searchInput || !typeFilter || !cardFilter || !sortFilter || !transactionList) {
+        return;
+    }
+
+    const transactions = Array.from(transactionList.querySelectorAll("tr"));
+
+    function filterTransactions() {
+
+        const searchValue = searchInput.value.toLowerCase();
+        const selectedType = typeFilter.value;
+        const selectedCard = cardFilter.value;
+        const selectedSort = sortFilter.value;
+
+        let filteredTransactions = transactions.filter(function (row) {
+
+            const name = row.cells[0].textContent.toLowerCase();
+            const card = row.dataset.card;
+            const type = row.dataset.type;
+
+            const matchesSearch =
+                name.includes(searchValue) ||
+                card.toLowerCase().includes(searchValue);
+
+            const matchesType =
+                selectedType === "all" || type === selectedType;
+
+            const matchesCard =
+                selectedCard === "all" || card === selectedCard;
+
+            return matchesSearch && matchesType && matchesCard;
+        });
+
+        filteredTransactions.sort(function (a, b) {
+            const dateA = Number(a.dataset.date);
+            const dateB = Number(b.dataset.date);
+
+            return selectedSort === "newest"
+                ? dateB - dateA
+                : dateA - dateB;
+        });
+
+        transactionList.innerHTML = "";
+
+        filteredTransactions.forEach(function (row) {
+            transactionList.appendChild(row);
+        });
+
+        transactionCount.textContent =
+            `Showing ${filteredTransactions.length} of ${transactions.length} transactions`;
+    }
+
+    searchInput.addEventListener("input", filterTransactions);
+    typeFilter.addEventListener("change", filterTransactions);
+    cardFilter.addEventListener("change", filterTransactions);
+    sortFilter.addEventListener("change", filterTransactions);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const selectedAccount = urlParams.get("card");
+
+    if (selectedAccount) {
+        cardFilter.value = selectedAccount;
+    }
+
+    filterTransactions();
+
+});

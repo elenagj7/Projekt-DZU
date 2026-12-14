@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Payment - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <div class="Navigation">
+        <header class="header">
+            <h3 onclick="window.scrollTo(0,0)">Nova Payment</h3>
+            <nav class="navbar">
+                <a href="index.html" class="active">Account</a>
+                <a href="payment.html">Payments</a>
+                <a href="Transactions.html">Transactions</a>
+            </nav>
+            <div class="Buttons">
+                <span id="pfUser"></span>
+                <button class="Loginbtn" id="logoutBtn">Log out</button>
+            </div>
+        </header>
+    </div>
+
+  
+      <div class="transactions-page">
+
+        <h2>Transactions</h2>
+        <p>Everything that went in or out of your cards.</p>
+
+        <div class="transactions-summary">
+
+            <div class="summary-box">
+                <p>Money in</p>
+                <h3 class="money-in">+$2,485.00</h3>
+            </div>
+
+            <div class="summary-box">
+                <p>Money out</p>
+                <h3>-$1,141.00</h3>
+            </div>
+
+            <div class="summary-box">
+                <p>Net</p>
+                <h3 class="net">+$1,344.00</h3>
+            </div>
+
+        </div>
+
+        <div class="transactions-container">
+
+            <div class="transaction-filters">
+
+                <input
+                    type="text"
+                    id="searchTransaction"
+                    placeholder="Search by name or card"
+                >
+
+                <select id="typeFilter">
+                 <option value="all">All</option>
+                <option value="Purchase">Purchase</option>
+                 <option value="Sent">Sent</option>
+                 <option value="Received">Received</option>
+                </select>
+
+                <select id="cardFilter">
+                    <option value="all">All cards</option>
+                    <option value="Main account">Main account</option>
+                    <option value="Travel card">Travel card</option>
+                    <option value="Savings">Savings</option>
+                </select>
+
+                <select id="sortFilter">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                </select>
+
+            </div>
+
+            <table class="transaction-table">
+
+                <thead>
+                    <tr>
+                        <th>NAME</th>
+                        <th>CARD</th>
+                        <th>DATE</th>
+                        <th>TYPE</th>
+                        <th>AMOUNT</th>
+                    </tr>
+                </thead>
+
+                <tbody id="transactionList">
+
+                    <tr data-type="Purchase" data-card="Main account" data-date="12">
+                        <td>Viva Fresh</td>
+                        <td>Main account</td>
+                        <td>Dec 12</td>
+                        <td><span class="transaction-tag purchase">Purchase</span></td>
+                        <td class="amount-out">-$64.20</td>
+                    </tr>
+
+                    <tr data-type="Sent" data-card="Main account" data-date="11">
+                        <td>Sent to Alea</td>
+                        <td>Main account</td>
+                        <td>Dec 11</td>
+                        <td><span class="transaction-tag sent">Sent</span></td>
+                        <td class="amount-out">-$120.00</td>
+                    </tr>
+
+                    <tr data-type="Received" data-card="Main account" data-date="10">
+                        <td>Salary</td>
+                        <td>Main account</td>
+                        <td>Dec 10</td>
+                        <td><span class="transaction-tag received">Received</span></td>
+                        <td class="amount-in">+$2,400.00</td>
+                    </tr>
+
+                    <tr data-type="Purchase" data-card="Travel card" data-date="8">
+                        <td>Siwss Airlines</td>
+                        <td>Travel card</td>
+                        <td>Dec 8</td>
+                        <td><span class="transaction-tag purchase">Purchase</span></td>
+                        <td class="amount-out">-$386.00</td>
+                    </tr>
+
+                    <tr data-type="Received" data-card="Main account" data-date="7">
+                        <td>Received from Elena</td>
+                        <td>Main account</td>
+                        <td>Dec 7</td>
+                        <td><span class="transaction-tag received">Received</span></td>
+                        <td class="amount-in">+$85.00</td>
+                    </tr>
+
+                    <tr data-type="Purchase" data-card="Main account" data-date="4">
+                        <td>Cafe</td>
+                        <td>Main account</td>
+                        <td>Dec 4</td>
+                        <td><span class="transaction-tag purchase">Purchase</span></td>
+                        <td class="amount-out">-$5.80</td>
+                    </tr>
+
+                    <tr data-type="Purchase" data-card="Travel card" data-date="1">
+                        <td>Hotel Prishtina</td>
+                        <td>Travel card</td>
+                        <td>Dec 1</td>
+                        <td><span class="transaction-tag purchase">Purchase</span></td>
+                        <td class="amount-out">-$520.00</td>
+                    </tr>
+
+                    <tr data-type="Sent" data-card="Savings" data-date="-2">
+                        <td>Sent to Vlera</td>
+                        <td>Savings</td>
+                        <td>Nov 28</td>
+                        <td><span class="transaction-tag sent">Sent</span></td>
+                        <td class="amount-out">-$45.00</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <div class="transaction-footer">
+                <span id="transactionCount">Showing 8 of 8 transactions</span>
+                <span>Page 1 of 1</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <footer>
+            <p>© 2026 Nova Payment.</p>
+            <p>Security · Instant transfers · Buying power</p>
+        </footer>
+    </div>
